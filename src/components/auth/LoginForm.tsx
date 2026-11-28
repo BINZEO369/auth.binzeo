@@ -206,7 +206,7 @@ function OAuthConnectionMark({
         </span>
       </div>
       <p className="mt-2 text-center text-[11px] text-white/45">
-        Your identity is verified by BINZEO and securely returned to this website.
+        Your account is verified by BINZEO and securely connected to this website.
       </p>
     </div>
   );
@@ -352,7 +352,7 @@ export default function LoginForm() {
         if (cancelled) return;
         if (!result.success || result.data.client_id !== oauthClientId) {
           setOAuthMetadataStatus("invalid");
-          setError(result.success ? "The application identity did not match." : result.error.message);
+          setError(result.success ? "The application details did not match." : result.error.message);
           return;
         }
         setOAuthClientName(result.data.client_name || result.data.brand_name || result.data.project_name);

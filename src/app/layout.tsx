@@ -14,12 +14,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Binzeo ID — Your Digital Identity",
-    template: "%s | Binzeo ID",
+    default: "Binzeo Account — Your Secure Account",
+    template: "%s | Binzeo Account",
   },
   description:
-    "Create, manage, and share your secure digital identity with Binzeo ID.",
-  keywords: ["Binzeo", "Digital ID", "Identity", "BZ-U"],
+    "Create, manage, and secure your BINZEO account.",
+  keywords: ["BINZEO", "Account", "Digital Account", "Security"],
   authors: [{ name: "Binzeo Labs" }],
   icons: {
     icon: "/favicon.ico",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     apple: "/favicon.ico",
   },
   openGraph: {
-    title: "Binzeo ID — Your Digital Identity",
-    description: "Create, manage, and share your secure digital identity.",
+    title: "Binzeo Account — Your Secure Account",
+    description: "Create, manage, and secure your BINZEO account.",
     type: "website",
   },
 };

@@ -176,7 +176,7 @@ export default async function HomePage() {
                 transformStyle: "preserve-3d",
               }}
             >
-              <Letters text="Identity" delayBase={0.3} stagger={0.04} />
+              <Letters text="Account" delayBase={0.3} stagger={0.04} />
             </h1>
 
             <p
@@ -208,7 +208,7 @@ export default async function HomePage() {
               }}
             >
               A quieter, safer way to hold your digital self. One secure
-              identity for every part of your online life — built to feel
+              account for every part of your online life — built to feel
               simple on the surface.
             </p>
 
@@ -244,7 +244,7 @@ export default async function HomePage() {
                   overflow: "hidden",
                 }}
               >
-                {isLoggedIn ? "Open account" : "Create your ID"}
+                {isLoggedIn ? "Open account" : "Create your account"}
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -445,7 +445,7 @@ export default async function HomePage() {
                     color: "#0a0a0a",
                   }}
                 >
-                  <Words words={["Your", "identity,"]} delayBase={0.15} stagger={0.1} />
+                  <Words words={["Your", "account,"]} delayBase={0.15} stagger={0.1} />
                   <br />
                   <Words words={["in", "your", "pocket."]} delayBase={0.35} stagger={0.09} />
                 </h2>
@@ -463,7 +463,7 @@ export default async function HomePage() {
                   }}
                 >
                   BINZEO is designed to live where you do — a calm, secure
-                  identity layer that feels natural on every device you carry,
+                  account layer that feels natural on every device you carry,
                   every day.
                 </p>
 
@@ -538,7 +538,7 @@ export default async function HomePage() {
                       transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
                     }}
                   >
-                    {isLoggedIn ? "Open account" : "Create your ID"}
+                    {isLoggedIn ? "Open account" : "Create your account"}
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>
@@ -639,7 +639,7 @@ export default async function HomePage() {
                     color: "#0a0a0a",
                   }}
                 >
-                  <Words words={["One", "identity."]} delayBase={0.15} stagger={0.1} />
+                  <Words words={["One", "account."]} delayBase={0.15} stagger={0.1} />
                   <br />
                   <Words words={["Every", "screen", "you", "own."]} delayBase={0.35} stagger={0.08} />
                 </h2>
@@ -658,7 +658,7 @@ export default async function HomePage() {
                 >
                   Whether you&apos;re on your phone, tablet, laptop, or the web
                   — BINZEO stays with you. Sign in once, move seamlessly, and
-                  keep your identity calm and secure across every device you
+                  keep your account calm and secure across every device you
                   use.
                 </p>
 
@@ -1125,7 +1125,7 @@ export default async function HomePage() {
                   }}
                 >
                   Every BINZEO case is designed with the same care we bring to
-                  your identity — premium materials, considered details, and a
+                  your account — premium materials, considered details, and a
                   finish that lasts.
                 </p>
 
@@ -1318,7 +1318,7 @@ export default async function HomePage() {
                     maxWidth: "480px",
                   }}
                 >
-                  Carry your identity with quiet confidence. BINZEO cases
+                  Carry your account with quiet confidence. BINZEO cases
                   protect what matters — and look beautiful doing it.
                 </p>
 

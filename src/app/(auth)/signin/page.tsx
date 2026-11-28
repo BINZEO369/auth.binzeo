@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import LoginForm from "@/components/auth/LoginForm";
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to your Binzeo ID account",
+  description: "Sign in to your Binzeo account",
 };
 
 export default function SignInPage() {

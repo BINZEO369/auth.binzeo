@@ -273,7 +273,7 @@ export default function Footer({ isLoggedIn: _isLoggedIn = false }: FooterProps)
             </Link>
 
             <p className="max-w-xs text-[13px] leading-6 text-black/55">
-              Your secure digital identity — create, manage and share with
+              Your secure BINZEO account — create, manage and secure with
               confidence.
             </p>
           </div>

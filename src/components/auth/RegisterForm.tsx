@@ -155,7 +155,7 @@ const METHODS = [
     key: "email" as Stage,
     icon: <IconMail />,
     label: "Continue with Email",
-    sub: "Create your ID with email",
+    sub: "Create your account with email",
     available: true,
   },
   {
@@ -1088,7 +1088,7 @@ export default function RegisterForm() {
                   </button>
                   <ProgressBar current={5} total={8} />
                   <h2 className="text-[24px] font-semibold tracking-[-0.03em]">When is your birthday?</h2>
-                  <p className="mt-1.5 text-[13px] text-white/55">Your date of birth helps us keep your identity accurate and celebrate your day.</p>
+                  <p className="mt-1.5 text-[13px] text-white/55">Your date of birth helps us keep your account profile accurate and celebrate your day.</p>
                   <form onSubmit={(e) => { e.preventDefault(); if (!dateOfBirth) { setError("Date of birth is required"); return; } const date = new Date(`${dateOfBirth}T00:00:00Z`); if (Number.isNaN(date.getTime()) || date > new Date()) { setError("Enter a valid date of birth"); return; } transitionTo(googleSetup ? "terms" : "password"); }} className="mt-7 space-y-3">
                     <label className="block text-[11px] uppercase tracking-[0.14em] text-white/50">Date of birth</label>
                     <input type="date" value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} autoFocus max={new Date().toISOString().slice(0, 10)} className={fieldClass} />

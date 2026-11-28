@@ -489,7 +489,7 @@ export default function Header({ isLoggedIn = false, onMenu }: HeaderProps) {
                       />
                       <MenuTile
                         href="/signup"
-                        label="Create your ID"
+                        label="Create your account"
                         sub="It's free"
                         icon="/icons/id-card.svg"
                         delay={0.19}

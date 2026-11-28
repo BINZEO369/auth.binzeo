@@ -349,7 +349,7 @@ export default function ChangePasswordPage() {
                     Change password
                   </h1>
                   <p className="max-w-md text-[13.5px] leading-6 text-black/70">
-                    Verify your identity with a one-time code, then choose a
+                    Verify your account with a one-time code, then choose a
                     new password.
                   </p>
                 </div>
