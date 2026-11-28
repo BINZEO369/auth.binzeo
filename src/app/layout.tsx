@@ -15,12 +15,21 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://auth-binzeo.vercel.app"),
   title: {
-    default: "BINZEO Account — Secure Digital Account",
-    template: "%s | Binzeo Account",
+    default: "BINZEO | Technology, Digital Products & Business Solutions",
+    template: "%s | BINZEO",
   },
   description:
-    "Create, manage, and secure your BINZEO account across every device.",
-  keywords: ["BINZEO", "BINZEO account", "digital account", "secure account", "account security"],
+    "Discover BINZEO, a technology-driven company developing digital products, online platforms, and business solutions across industries.",
+  keywords: [
+    "BINZEO",
+    "BINZEO Company",
+    "BINZEO Technology",
+    "Digital Products",
+    "Digital Platforms",
+    "Technology Services",
+    "Business Ventures",
+    "Digital Innovation",
+  ],
   authors: [{ name: "Binzeo Labs" }],
   alternates: {
     canonical: "/",
@@ -31,24 +40,26 @@ export const metadata: Metadata = {
     apple: "/favicon.ico",
   },
   openGraph: {
-    title: "BINZEO Account — Secure Digital Account",
-    description: "Create, manage, and secure your BINZEO account across every device.",
+    title: "BINZEO | Technology, Digital Products & Business Solutions",
+    description:
+      "Discover BINZEO, a technology-driven company developing digital products, online platforms, and business solutions across industries.",
     type: "website",
     url: "https://auth-binzeo.vercel.app/",
-    siteName: "BINZEO Account",
+    siteName: "BINZEO",
     images: [
       {
         url: "/images/hero-static.jpg",
         width: 570,
         height: 855,
-        alt: "BINZEO secure account platform",
+        alt: "BINZEO technology and digital products ecosystem",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BINZEO Account — Secure Digital Account",
-    description: "Create, manage, and secure your BINZEO account across every device.",
+    title: "BINZEO | Technology, Digital Products & Business Solutions",
+    description:
+      "Discover BINZEO, a technology-driven company developing digital products, online platforms, and business solutions across industries.",
     images: ["/images/hero-static.jpg"],
   },
 };

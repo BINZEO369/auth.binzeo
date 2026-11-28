@@ -21,14 +21,18 @@ const homepageStructuredData = {
       url: "https://auth-binzeo.vercel.app/",
       logo: "https://auth-binzeo.vercel.app/logo.svg",
       description:
-        "BINZEO provides secure account access and digital identity services across devices.",
+        "BINZEO is a technology-driven company developing digital products, online platforms, services, and business ventures.",
+      subOrganization: partnerLogos.map((logo) => ({
+        "@type": "Organization",
+        name: logo.alt,
+      })),
     },
     {
       "@type": "WebSite",
-      name: "BINZEO Account",
+      name: "BINZEO",
       url: "https://auth-binzeo.vercel.app/",
       description:
-        "Create, manage, and secure your BINZEO account across every device.",
+        "Explore BINZEO brands, digital products, platforms, services, technology initiatives, news, and guides.",
       publisher: { "@type": "Organization", name: "BINZEO" },
     },
   ],
@@ -124,7 +128,7 @@ export default async function HomePage() {
         >
           <Image
             src="/images/hero-static.jpg"
-            alt="BINZEO secure account platform"
+            alt="BINZEO technology and digital business ecosystem"
             fill
             priority
             sizes="100vw"
@@ -193,7 +197,7 @@ export default async function HomePage() {
                 letterSpacing: "-0.01em",
               }}
             >
-              <Words words={["Own", "your"]} delayBase={0.18} stagger={0.1} />
+              <Words words={["Building", "a"]} delayBase={0.18} stagger={0.1} />
             </p>
 
             <h1
@@ -208,7 +212,7 @@ export default async function HomePage() {
                 transformStyle: "preserve-3d",
               }}
             >
-              <Letters text="Account" delayBase={0.3} stagger={0.04} />
+              <Letters text="Ecosystem" delayBase={0.3} stagger={0.04} />
             </h1>
 
             <p
@@ -222,7 +226,7 @@ export default async function HomePage() {
               }}
             >
               <Words
-                words={["that", "feels", "like", "home."]}
+                words={["for", "digital", "progress."]}
                 delayBase={0.7}
                 stagger={0.08}
               />
@@ -239,9 +243,9 @@ export default async function HomePage() {
                 color: "rgba(0,0,0,0.65)",
               }}
             >
-              A quieter, safer way to hold your digital self. One secure
-              account for every part of your online life — built to feel
-              simple on the surface.
+              BINZEO brings together its own brands, products, platforms,
+              services, and business initiatives to turn technology into
+              useful digital experiences.
             </p>
 
             <div
@@ -255,7 +259,7 @@ export default async function HomePage() {
               }}
             >
               <Link
-                href={isLoggedIn ? "/account" : "/signup"}
+                href="#binzeo-brands"
                 style={{
                   position: "relative",
                   display: "inline-flex",
@@ -276,12 +280,14 @@ export default async function HomePage() {
                   overflow: "hidden",
                 }}
               >
-                {isLoggedIn ? "Open account" : "Create your account"}
+                Explore our ecosystem
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
 
             <div
+              id="binzeo-brands"
+              aria-label="BINZEO-owned brands and ventures"
               style={{
                 marginTop: "clamp(48px, 7vh, 80px)",
                 display: "flex",
@@ -467,7 +473,7 @@ export default async function HomePage() {
                       animation: "bz-float-soft 2.4s ease-in-out infinite",
                     }}
                   />
-                  Carry it with you
+                  Our ecosystem
                 </div>
 
                 <h2
@@ -482,7 +488,7 @@ export default async function HomePage() {
                     color: "#0a0a0a",
                   }}
                 >
-                  <Words words={["Your", "account,"]} delayBase={0.15} stagger={0.1} />
+                  <Words words={["Our", "brands,"]} delayBase={0.15} stagger={0.1} />
                   <br />
                   <Words words={["in", "your", "pocket."]} delayBase={0.35} stagger={0.09} />
                 </h2>
@@ -499,9 +505,9 @@ export default async function HomePage() {
                     maxWidth: "480px",
                   }}
                 >
-                  BINZEO is designed to live where you do — a calm, secure
-                  account layer that feels natural on every device you carry,
-                  every day.
+                  BINZEO is designed to grow where technology meets real needs,
+                  bringing focused brands and digital solutions together in one
+                  evolving ecosystem.
                 </p>
 
                 <ul
@@ -661,7 +667,7 @@ export default async function HomePage() {
                       animation: "bz-float-soft 2.4s ease-in-out infinite",
                     }}
                   />
-                  Built for every device
+                  Platforms & websites
                 </div>
 
                 <h2
@@ -676,7 +682,7 @@ export default async function HomePage() {
                     color: "#0a0a0a",
                   }}
                 >
-                  <Words words={["One", "account."]} delayBase={0.15} stagger={0.1} />
+                  <Words words={["Many", "brands."]} delayBase={0.15} stagger={0.1} />
                   <br />
                   <Words words={["Every", "screen", "you", "own."]} delayBase={0.35} stagger={0.08} />
                 </h2>
@@ -693,10 +699,9 @@ export default async function HomePage() {
                     maxWidth: "480px",
                   }}
                 >
-                  Whether you&apos;re on your phone, tablet, laptop, or the web
-                  — BINZEO stays with you. Sign in once, move seamlessly, and
-                  keep your account calm and secure across every device you
-                  use.
+                  From platforms and websites to products and services, BINZEO
+                  connects its own ventures through a shared commitment to
+                  useful, clear, and dependable digital experiences.
                 </p>
 
                 <ul
@@ -1135,7 +1140,7 @@ export default async function HomePage() {
                       animation: "bz-float-soft 2.4s ease-in-out infinite",
                     }}
                   />
-                  Crafted for you
+                  Products & digital solutions
                 </div>
 
                 <h2
@@ -1167,9 +1172,9 @@ export default async function HomePage() {
                     maxWidth: "480px",
                   }}
                 >
-                  Every BINZEO case is designed with the same care we bring to
-                  your account — premium materials, considered details, and a
-                  finish that lasts.
+                  Every BINZEO product is designed with the same care we bring
+                  to our ecosystem — thoughtful details, practical technology,
+                  and experiences built to last.
                 </p>
 
                 <ul
@@ -1329,7 +1334,7 @@ export default async function HomePage() {
                       animation: "bz-float-soft 2.4s ease-in-out infinite",
                     }}
                   />
-                  Made to last
+                  Technology & innovation
                 </div>
 
                 <h2
@@ -1361,8 +1366,9 @@ export default async function HomePage() {
                     maxWidth: "480px",
                   }}
                 >
-                  Carry your account with quiet confidence. BINZEO cases
-                  protect what matters — and look beautiful doing it.
+                  Discover BINZEO with quiet confidence. Our products,
+                  platforms, and services are built to protect what matters
+                  and move ideas forward.
                 </p>
 
                 <ul
