@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Script from "next/script";
 import Link from "next/link";
 import { getCentralSession } from "@/lib/central-session";
@@ -10,6 +11,28 @@ const partnerLogos = [
   { src: "/images/binzeoorglogo.png", alt: "Binzeo Org" },
   { src: "/images/bcloudlogo.png", alt: "Bcloud" },
 ];
+
+const homepageStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "BINZEO",
+      url: "https://auth-binzeo.vercel.app/",
+      logo: "https://auth-binzeo.vercel.app/logo.svg",
+      description:
+        "BINZEO provides secure account access and digital identity services across devices.",
+    },
+    {
+      "@type": "WebSite",
+      name: "BINZEO Account",
+      url: "https://auth-binzeo.vercel.app/",
+      description:
+        "Create, manage, and secure your BINZEO account across every device.",
+      publisher: { "@type": "Organization", name: "BINZEO" },
+    },
+  ],
+};
 
 /* ================================================================== */
 /*  Cinematic letter reveal                                            */
@@ -75,6 +98,10 @@ export default async function HomePage() {
 
   return (
     <main className="reference-home" style={{ backgroundColor: "#f7f7f5" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageStructuredData) }}
+      />
       <div className="reference-shell">
         {/* ============================================================ */}
         {/*  1. HERO BANNER                                                */}
@@ -95,10 +122,12 @@ export default async function HomePage() {
             backgroundColor: "#0a0a0a",
           }}
         >
-          <img
+          <Image
             src="/images/hero-static.jpg"
-            alt=""
-            aria-hidden="true"
+            alt="BINZEO secure account platform"
+            fill
+            priority
+            sizes="100vw"
             style={{
               position: "absolute",
               inset: 0,
@@ -136,9 +165,12 @@ export default async function HomePage() {
                 marginBottom: "clamp(40px, 6vh, 72px)",
               }}
             >
-              <img
+              <Image
                 src="/logo.svg"
                 alt="BINZEO"
+                width={240}
+                height={64}
+                priority
                 style={{
                   height: "clamp(40px, 5vw, 64px)",
                   width: "auto",
@@ -282,9 +314,12 @@ export default async function HomePage() {
                   }}
                   title={logo.alt}
                 >
-                  <img
+                  <Image
                     src={logo.src}
                     alt={logo.alt}
+                    width={42}
+                    height={42}
+                    sizes="42px"
                     style={{
                       width: "100%",
                       height: "100%",
@@ -338,9 +373,11 @@ export default async function HomePage() {
                 backgroundColor: "#0a0a0a",
               }}
             >
-              <img
+              <Image
                 src="/images/phonecase1.jpg"
                 alt="BINZEO phone case on a modern smartphone"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 style={{
                   position: "absolute",
                   inset: 0,
@@ -748,9 +785,11 @@ export default async function HomePage() {
                 backgroundColor: "#0a0a0a",
               }}
             >
-              <img
+              <Image
                 src="/images/phonecase2.jpg"
                 alt="BINZEO phone case on a modern smartphone"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 style={{
                   position: "absolute",
                   inset: 0,
@@ -829,9 +868,11 @@ export default async function HomePage() {
             margin: 0,
           }}
         >
-          <img
+          <Image
             src="/images/phonecase3.jpg"
-            alt=""
+            alt="BINZEO phone case product visual"
+            fill
+            sizes="100vw"
             style={{
               position: "absolute",
               inset: 0,
@@ -894,7 +935,7 @@ export default async function HomePage() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             poster="/images/img3.jpg"
             style={{
               position: "absolute",
@@ -1000,9 +1041,11 @@ export default async function HomePage() {
                 backgroundColor: "#0a0a0a",
               }}
             >
-              <img
+              <Image
                 src="/images/phonecase4.jpg"
                 alt="BINZEO phone case variant 4"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 style={{
                   position: "absolute",
                   inset: 0,
@@ -1408,9 +1451,11 @@ export default async function HomePage() {
                 backgroundColor: "#0a0a0a",
               }}
             >
-              <img
+              <Image
                 src="/images/phonecase5.jpg"
                 alt="BINZEO phone case variant 5"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 style={{
                   position: "absolute",
                   inset: 0,

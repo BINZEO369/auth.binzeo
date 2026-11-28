@@ -13,23 +13,43 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://auth-binzeo.vercel.app"),
   title: {
-    default: "Binzeo Account — Your Secure Account",
+    default: "BINZEO Account — Secure Digital Account",
     template: "%s | Binzeo Account",
   },
   description:
-    "Create, manage, and secure your BINZEO account.",
-  keywords: ["BINZEO", "Account", "Digital Account", "Security"],
+    "Create, manage, and secure your BINZEO account across every device.",
+  keywords: ["BINZEO", "BINZEO account", "digital account", "secure account", "account security"],
   authors: [{ name: "Binzeo Labs" }],
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
     apple: "/favicon.ico",
   },
   openGraph: {
-    title: "Binzeo Account — Your Secure Account",
-    description: "Create, manage, and secure your BINZEO account.",
+    title: "BINZEO Account — Secure Digital Account",
+    description: "Create, manage, and secure your BINZEO account across every device.",
     type: "website",
+    url: "https://auth-binzeo.vercel.app/",
+    siteName: "BINZEO Account",
+    images: [
+      {
+        url: "/images/hero-static.jpg",
+        width: 570,
+        height: 855,
+        alt: "BINZEO secure account platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BINZEO Account — Secure Digital Account",
+    description: "Create, manage, and secure your BINZEO account across every device.",
+    images: ["/images/hero-static.jpg"],
   },
 };
 
