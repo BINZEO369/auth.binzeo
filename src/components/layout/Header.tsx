@@ -15,17 +15,18 @@ type HeaderProps = {
 /* ================================================================== */
 const siteNavigation = [
   { href: "/", label: "Home", sub: "Back to homepage", icon: "/icons/home.svg" },
-  { href: "/#why-binzeo", label: "Why BINZEO", sub: "What makes us different", icon: "/icons/check.svg" },
-  { href: "/#how-it-works", label: "How it works", sub: "Three simple steps", icon: "/icons/grid.svg" },
-  { href: "/#security", label: "Security", sub: "Your data, protected", icon: "/icons/shield.svg" },
+  { href: "/about", label: "About", sub: "The BINZEO company", icon: "/icons/check.svg" },
+  { href: "/brands", label: "Our Brands", sub: "The BINZEO ecosystem", icon: "/icons/grid.svg" },
+  { href: "/products", label: "Products", sub: "Digital products and solutions", icon: "/icons/shield.svg" },
+  { href: "/news", label: "News", sub: "Updates and announcements", icon: "/icons/grid.svg" },
 ] as const;
 
 const accountNavigation = [
   { href: "/account", label: "Account", sub: "Personal information and settings", icon: "/icons/user.svg" },
 ] as const;
 
-/* Menu dropdown-এ শুধু এই আইটেমগুলো দেখাবে */
-const menuNavigation = siteNavigation.filter((i) => i.href === "/");
+/* Public corporate pages are available from the menu. */
+const menuNavigation = siteNavigation;
 
 /* ================================================================== */
 /*  Icons                                                              */
