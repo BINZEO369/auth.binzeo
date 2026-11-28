@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { SITE_MAP_SECTIONS } from "@/lib/public-route-catalog";
 
 type HeaderProps = {
   isLoggedIn?: boolean;
@@ -27,8 +28,13 @@ const accountNavigation = [
   { href: "/account", label: "Account", sub: "Personal information and settings", icon: "/icons/user.svg" },
 ] as const;
 
-/* Public corporate pages are available from the menu. */
-const menuNavigation = siteNavigation;
+const menuRouteCount = new Set(
+  SITE_MAP_SECTIONS.flatMap((section) => section.pages.map((item) => item.href)),
+).size;
+const dynamicRoutePatternCount = SITE_MAP_SECTIONS.reduce(
+  (count, section) => count + (section.patterns?.length ?? 0),
+  0,
+);
 
 /* ================================================================== */
 /*  Icons                                                              */
@@ -182,6 +188,20 @@ export default function Header({ isLoggedIn = false, onMenu }: HeaderProps) {
   const [loggingOut, setLoggingOut] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [menuSearch, setMenuSearch] = useState("");
+  const [expandedSections, setExpandedSections] = useState<string[]>(["Main"]);
+  const normalizedMenuSearch = menuSearch.trim().toLowerCase();
+  const visibleMenuSections = SITE_MAP_SECTIONS.map((section) => ({
+    ...section,
+    pages: section.pages.filter((item) =>
+      !normalizedMenuSearch ||
+      `${item.label} ${item.href}`.toLowerCase().includes(normalizedMenuSearch),
+    ),
+  })).filter((section) => section.pages.length > 0);
+  const visibleMenuRouteCount = visibleMenuSections.reduce(
+    (count, section) => count + section.pages.length,
+    0,
+  );
 
   /* -------- Scroll detection -------- */
   useEffect(() => {
@@ -227,7 +247,18 @@ export default function Header({ isLoggedIn = false, onMenu }: HeaderProps) {
     setOpen((v) => !v);
   };
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpen(false);
+    setMenuSearch("");
+  };
+
+  const toggleNavigationSection = (title: string) => {
+    setExpandedSections((current) =>
+      current.includes(title)
+        ? current.filter((section) => section !== title)
+        : [...current, title],
+    );
+  };
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -387,26 +418,136 @@ export default function Header({ isLoggedIn = false, onMenu }: HeaderProps) {
               }}
             >
               <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:px-10">
-                {/* ---------- NAVIGATION — শুধু Home ---------- */}
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/40 whitespace-nowrap">
-                    Navigation
-                  </span>
-                  <div className="h-px flex-1 bg-black/[0.06]" />
-                </div>
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                  {menuNavigation.map((item, i) => (
-                    <MenuTile
-                      key={item.href}
-                      href={item.href}
-                      label={item.label}
-                      sub={item.sub}
-                      icon={item.icon}
-                      delay={0.05 + i * 0.04}
+                {/* ---------- ALL STATIC PUBLIC PAGES ---------- */}
+                <section aria-labelledby="all-pages-heading" className="mb-8">
+                  <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/40">
+                        BINZEO directory
+                      </p>
+                      <h2 id="all-pages-heading" className="mt-1 text-xl font-semibold tracking-tight text-black">
+                        Explore all pages
+                      </h2>
+                      <p className="mt-1 text-xs text-black/50">
+                        {menuRouteCount} public pages, organized by section
+                      </p>
+                    </div>
+                    <Link
+                      href="/sitemap"
                       onClick={closeMenu}
+                      className="rounded-full border border-black/10 bg-white/70 px-3.5 py-2 text-xs font-medium text-black/65 transition hover:border-black/20 hover:bg-white hover:text-black"
+                    >
+                      View sitemap
+                    </Link>
+                  </div>
+
+                  <label className="flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/80 px-4 py-3 shadow-[0_8px_24px_-20px_rgba(0,0,0,0.35)] focus-within:border-black/25 focus-within:bg-white">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-black/40" aria-hidden="true">
+                      <circle cx="10.8" cy="10.8" r="6.3" />
+                      <path d="m15.5 15.5 4.2 4.2" />
+                    </svg>
+                    <input
+                      type="search"
+                      value={menuSearch}
+                      onChange={(event) => setMenuSearch(event.target.value)}
+                      placeholder="Search by page name or URL"
+                      aria-label="Search all public pages"
+                      className="min-w-0 flex-1 bg-transparent text-sm text-black outline-none placeholder:text-black/35"
                     />
-                  ))}
-                </div>
+                    {menuSearch && (
+                      <button
+                        type="button"
+                        onClick={() => setMenuSearch("")}
+                        className="shrink-0 rounded-full px-2 py-1 text-xs font-medium text-black/50 transition hover:bg-black/5 hover:text-black"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </label>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs text-black/45" aria-live="polite">
+                      Showing {visibleMenuRouteCount} of {menuRouteCount} pages
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedSections(SITE_MAP_SECTIONS.map((section) => section.title))}
+                        className="rounded-full px-2.5 py-1.5 text-xs font-medium text-black/55 transition hover:bg-black/5 hover:text-black"
+                      >
+                        Expand all
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedSections([])}
+                        className="rounded-full px-2.5 py-1.5 text-xs font-medium text-black/55 transition hover:bg-black/5 hover:text-black"
+                      >
+                        Collapse all
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="mt-2 text-[11px] leading-relaxed text-black/40">
+                    Dynamic detail pages open from their parent sections{dynamicRoutePatternCount > 0 ? ` (${dynamicRoutePatternCount} route patterns)` : ""}; account-only pages stay in your account menu.
+                  </p>
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                    {visibleMenuSections.map((section) => {
+                      const expanded = normalizedMenuSearch.length > 0 || expandedSections.includes(section.title);
+                      const sectionId = `navigation-section-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+                      return (
+                        <section key={section.title} className="overflow-hidden rounded-2xl border border-black/[0.07] bg-white/55">
+                          <button
+                            type="button"
+                            aria-expanded={expanded}
+                            aria-controls={sectionId}
+                            disabled={normalizedMenuSearch.length > 0}
+                            onClick={() => toggleNavigationSection(section.title)}
+                            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-white/80 disabled:cursor-default"
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-semibold text-black/80">{section.title}</span>
+                              <span className="mt-0.5 block text-[11px] text-black/40">{section.pages.length} {section.pages.length === 1 ? "page" : "pages"}</span>
+                            </span>
+                            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/[0.07] bg-white text-black/45 transition-transform ${expanded ? "rotate-90" : ""}`} aria-hidden="true">
+                              <ArrowIcon />
+                            </span>
+                          </button>
+                          <ul id={sectionId} hidden={!expanded} className="border-t border-black/[0.06] px-2 py-2">
+                              {section.pages.map((item) => {
+                                const isActive = pathname === item.href;
+                                return (
+                                  <li key={`${section.title}:${item.href}`}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={closeMenu}
+                                      aria-current={isActive ? "page" : undefined}
+                                      className={`group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition ${isActive ? "bg-black text-white" : "text-black/70 hover:bg-white hover:text-black"}`}
+                                    >
+                                      <span className="min-w-0">
+                                        <span className="block truncate text-[13px] font-medium">{item.label}</span>
+                                        <span className={`mt-0.5 block truncate font-mono text-[10px] ${isActive ? "text-white/55" : "text-black/35"}`}>{item.href}</span>
+                                      </span>
+                                      <span className={`shrink-0 transition-transform group-hover:translate-x-0.5 ${isActive ? "text-white/55" : "text-black/25"}`} aria-hidden="true">
+                                        <ArrowIcon />
+                                      </span>
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                          </ul>
+                        </section>
+                      );
+                    })}
+                  </div>
+
+                  {visibleMenuRouteCount === 0 && (
+                    <p className="mt-4 rounded-2xl border border-dashed border-black/15 px-4 py-8 text-center text-sm text-black/50">
+                      No pages match “{menuSearch}”. Try another page name or URL.
+                    </p>
+                  )}
+                </section>
 
                 {/* ---------- YOUR ACCOUNT (logged in) ---------- */}
                 {isLoggedIn && (
