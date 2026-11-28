@@ -1254,7 +1254,7 @@ export default function RegisterForm() {
                       <p className="min-w-0 flex-1 break-words text-[13px] leading-relaxed text-white/80">
                         I agree to the{" "}
                         <Link
-                          href="/terms"
+                          href="/legal/terms"
                           onClick={(e) => e.stopPropagation()}
                           className="break-words text-white underline underline-offset-2 hover:no-underline"
                         >
@@ -1262,7 +1262,7 @@ export default function RegisterForm() {
                         </Link>{" "}
                         and{" "}
                         <Link
-                          href="/privacy"
+                          href="/legal/privacy"
                           onClick={(e) => e.stopPropagation()}
                           className="break-words text-white underline underline-offset-2 hover:no-underline"
                         >

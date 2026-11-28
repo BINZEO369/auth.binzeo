@@ -28,6 +28,17 @@ const nextConfig: NextConfig = {
     return [
       { source: "/dashboard", destination: "/account", permanent: true },
       { source: "/dashboard/profile", destination: "/account", permanent: true },
+      { source: "/login", destination: "/signin", permanent: true },
+      { source: "/story", destination: "/about/our-story", permanent: true },
+      { source: "/privacy", destination: "/legal/privacy", permanent: true },
+      { source: "/terms", destination: "/legal/terms", permanent: true },
+      { source: "/brands", destination: "/discover", permanent: true },
+      { source: "/ecosystem", destination: "/discover", permanent: true },
+      { source: "/platforms", destination: "/products", permanent: true },
+      { source: "/technology", destination: "/products/features", permanent: true },
+      { source: "/guides", destination: "/developers/guides", permanent: true },
+      { source: "/ventures", destination: "/business", permanent: true },
+      { source: "/initiatives", destination: "/projects", permanent: true },
     ];
   },
   async rewrites() {

@@ -1,0 +1,5 @@
+Contact: https://auth-binzeo.vercel.app/legal/responsible-disclosure
+Policy: https://auth-binzeo.vercel.app/legal/responsible-disclosure
+Canonical: https://auth-binzeo.vercel.app/security.txt
+Preferred-Languages: en
+Expires: 2027-11-28T00:00:00.000Z

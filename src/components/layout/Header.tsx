@@ -16,9 +16,11 @@ type HeaderProps = {
 const siteNavigation = [
   { href: "/", label: "Home", sub: "Back to homepage", icon: "/icons/home.svg" },
   { href: "/about", label: "About", sub: "The BINZEO company", icon: "/icons/check.svg" },
-  { href: "/brands", label: "Our Brands", sub: "The BINZEO ecosystem", icon: "/icons/grid.svg" },
   { href: "/products", label: "Products", sub: "Digital products and solutions", icon: "/icons/shield.svg" },
-  { href: "/news", label: "News", sub: "Updates and announcements", icon: "/icons/grid.svg" },
+  { href: "/services", label: "Services", sub: "Services for people and businesses", icon: "/icons/check.svg" },
+  { href: "/solutions", label: "Solutions", sub: "Solutions for every account", icon: "/icons/shield.svg" },
+  { href: "/discover", label: "Discover", sub: "News, stories, projects, and events", icon: "/icons/grid.svg" },
+  { href: "/support", label: "Support", sub: "Help and support resources", icon: "/icons/message.svg" },
 ] as const;
 
 const accountNavigation = [

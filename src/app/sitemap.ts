@@ -1,32 +1,16 @@
 import type { MetadataRoute } from "next";
+import { PUBLIC_XML_SITEMAP_PATHS } from "@/lib/public-route-catalog";
 
-const publicRoutes = [
-  "",
-  "about",
-  "story",
-  "brands",
-  "ecosystem",
-  "products",
-  "platforms",
-  "services",
-  "technology",
-  "news",
-  "guides",
-  "ventures",
-  "initiatives",
-  "careers",
-  "contact",
-  "privacy",
-  "terms",
-];
+const baseUrl = "https://auth-binzeo.vercel.app";
+const updatedAt = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://auth-binzeo.vercel.app";
-
-  return publicRoutes.map((route) => ({
-    url: route ? `${baseUrl}/${route}` : `${baseUrl}/`,
-    lastModified: new Date(),
-    changeFrequency: route === "news" || route === "guides" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "privacy" || route === "terms" ? 0.4 : 0.7,
+  return PUBLIC_XML_SITEMAP_PATHS.map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: updatedAt,
+    changeFrequency: ["/news", "/stories", "/blog", "/events"].includes(path)
+      ? "weekly"
+      : "monthly",
+    priority: path === "/" ? 1 : path.split("/").filter(Boolean).length === 1 ? 0.7 : 0.55,
   }));
 }

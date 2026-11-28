@@ -1,7 +1,122 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getDirectoryPage } from "@/lib/public-route-catalog";
 
 const PROTECTED = ["/account", "/dashboard"];
 const AUTH_ONLY = ["/signin", "/signup"];
+const STATIC_PUBLIC_FILES = new Set([
+  "/email-logo-white.png",
+  "/favicon.ico",
+  "/favicon.png",
+  "/file.svg",
+  "/globe.svg",
+  "/home-interactions.js",
+  "/icons/building.svg",
+  "/icons/check.svg",
+  "/icons/device.svg",
+  "/icons/edit.svg",
+  "/icons/email.svg",
+  "/icons/grid.svg",
+  "/icons/history.svg",
+  "/icons/home.svg",
+  "/icons/id-card.svg",
+  "/icons/link.svg",
+  "/icons/location.svg",
+  "/icons/lock.svg",
+  "/icons/logout.svg",
+  "/icons/menu.svg",
+  "/icons/message.svg",
+  "/icons/mobile.svg",
+  "/icons/phone.svg",
+  "/icons/plus.svg",
+  "/icons/shield.svg",
+  "/icons/trash.svg",
+  "/icons/user.svg",
+  "/icon.svg",
+  "/images/16a91717984d7812f7b11194c0179f7d.jpg",
+  "/images/37938d69e4b9f5c965c7382dccdee1dd.jpg",
+  "/images/bcloudlogo.png",
+  "/images/binzeoorglogo.png",
+  "/images/connected-accounts-banner.jpg",
+  "/images/connected-accounts-checkout.jpg",
+  "/images/connected-accounts-order-confirm.jpg",
+  "/images/connected-accounts-payment-confirm.jpg",
+  "/images/connected-accounts-payment.jpg",
+  "/images/hero-static.jpg",
+  "/images/hiryenlogo.png",
+  "/images/img10.jpg",
+  "/images/img11.jpg",
+  "/images/img12.jpg",
+  "/images/img13.jpg",
+  "/images/img14.jpg",
+  "/images/img15.jpg",
+  "/images/img17.jpg",
+  "/images/img18.jpg",
+  "/images/img19.jpg",
+  "/images/img2.jpg",
+  "/images/img20.jpg",
+  "/images/img3.jpg",
+  "/images/img3D.jpg",
+  "/images/img3DD.jpg",
+  "/images/img4.jpg",
+  "/images/img6.jpg",
+  "/images/img7.jpg",
+  "/images/img8.jpg",
+  "/images/img9.jpg",
+  "/images/isyenlogo.png",
+  "/images/jabiyenlogo.png",
+  "/images/jayenwarelogo.png",
+  "/images/phonecase1.jpg",
+  "/images/phonecase2.jpg",
+  "/images/phonecase3.jpg",
+  "/images/phonecase3D.jpg",
+  "/images/phonecase4.jpg",
+  "/logo.svg",
+  "/manifest.json",
+  "/manus-routes.json",
+  "/next.svg",
+  "/robots.txt",
+  "/security.txt",
+  "/sitemap.xml",
+  "/videos/vid1.mp4",
+  "/videos/vid1D.mp4",
+  "/videos/vid2.mp4",
+  "/videos/vid3.mp4",
+  "/videos/vid4.mp4",
+  "/videos/vid5.mp4",
+  "/videos/vid6.webm",
+  "/videos/vid7.mp4",
+  "/videos/vid8.mp4",
+  "/window.svg",
+]);
+const EXISTING_APP_PATHS = new Set([
+  "/",
+  "/404",
+  "/500",
+  "/authorize",
+  "/brands",
+  "/dashboard",
+  "/dashboard/addresses",
+  "/dashboard/contacts",
+  "/dashboard/devices",
+  "/dashboard/profile",
+  "/dashboard/security",
+  "/dashboard/security/password",
+  "/dashboard/sectors",
+  "/ecosystem",
+  "/forgot-password",
+  "/guides",
+  "/initiatives",
+  "/login",
+  "/payment",
+  "/platforms",
+  "/privacy",
+  "/signin",
+  "/signup",
+  "/story",
+  "/technology",
+  "/terms",
+  "/ventures",
+]);
 const API_TIMEOUT_MS = 5_000;
 
 type ApiEnvelope = {
@@ -51,9 +166,20 @@ function forwardCookies(upstream: Response, downstream: NextResponse) {
   for (const cookie of cookies) downstream.headers.append("set-cookie", cookie);
 }
 
+function isKnownAppRoute(pathname: string): boolean {
+  if (EXISTING_APP_PATHS.has(pathname) || /^\/u\/[^/]+$/.test(pathname)) return true;
+  const normalizedPath = pathname === "/" ? pathname : pathname.replace(/\/$/, "");
+  const segments = normalizedPath === "/" ? [] : normalizedPath.slice(1).split("/");
+  return getDirectoryPage(segments) !== null;
+}
+
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
-  const isApiRequest = pathname.startsWith("/api/");
+
+  // Exact existing public files bypass page-route checks and central health calls.
+  if (STATIC_PUBLIC_FILES.has(pathname)) return NextResponse.next();
+
+  const isApiRequest = pathname === "/api" || pathname.startsWith("/api/");
 
   if (isApiRequest) {
     const origin = req.headers.get("origin");
@@ -71,6 +197,10 @@ export async function middleware(req: NextRequest) {
     }
     // API execution and rate limiting are owned exclusively by the Central API rewrite.
     return NextResponse.next();
+  }
+
+  if (!isKnownAppRoute(pathname)) {
+    return NextResponse.rewrite(new URL("/404", req.url));
   }
 
   const base = centralBase();
@@ -137,5 +267,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: ["/((?!_next/).*)"],
 };

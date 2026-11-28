@@ -14,6 +14,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://auth-binzeo.vercel.app"),
+  manifest: "/manifest.json",
   title: {
     default: "BINZEO | Technology, Digital Products & Business Solutions",
     template: "%s | BINZEO",

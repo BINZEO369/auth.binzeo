@@ -30,10 +30,10 @@ export default function ProductsPage() {
       plannedFor="Product catalog, product detail, availability, specifications, and future product updates."
       relatedLinks={[
     { href: "/products", label: "Products" },
-    { href: "/platforms", label: "Platforms" },
+    { href: "/products/categories", label: "Categories" },
+    { href: "/products/features", label: "Features" },
+    { href: "/products/specifications", label: "Specifications" },
     { href: "/services", label: "Services" },
-    { href: "/technology", label: "Technology" },
-    { href: "/guides", label: "Guides" },
       ]}
     />
   );

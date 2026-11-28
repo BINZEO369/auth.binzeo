@@ -354,13 +354,13 @@ export default function Footer({ isLoggedIn: _isLoggedIn = false }: FooterProps)
             />
             <div className="flex items-center gap-4 text-black/45">
               <Link
-                href="/privacy"
+                href="/legal/privacy"
                 className="transition-colors duration-300 hover:text-black"
               >
                 Privacy
               </Link>
               <Link
-                href="/terms"
+                href="/legal/terms"
                 className="transition-colors duration-300 hover:text-black"
               >
                 Terms

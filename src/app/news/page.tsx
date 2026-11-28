@@ -30,9 +30,10 @@ export default function NewsPage() {
       plannedFor="News posts, announcements, release notes, media assets, and publication categories."
       relatedLinks={[
     { href: "/news", label: "News" },
-    { href: "/guides", label: "Guides" },
-    { href: "/technology", label: "Technology" },
-    { href: "/initiatives", label: "Initiatives" },
+    { href: "/stories", label: "Stories" },
+    { href: "/blog", label: "Blog" },
+    { href: "/developers/guides", label: "Developer guides" },
+    { href: "/projects", label: "Projects" },
       ]}
     />
   );

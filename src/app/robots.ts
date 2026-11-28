@@ -10,7 +10,9 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/api/",
         "/signin",
+        "/login",
         "/signup",
+        "/logout",
         "/forgot-password",
         "/account",
         "/authorize",

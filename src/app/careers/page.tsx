@@ -32,7 +32,7 @@ export default function CareersPage() {
     { href: "/about", label: "About BINZEO" },
     { href: "/careers", label: "Careers" },
     { href: "/contact", label: "Contact" },
-    { href: "/privacy", label: "Privacy" },
+    { href: "/legal/privacy", label: "Privacy" },
       ]}
     />
   );

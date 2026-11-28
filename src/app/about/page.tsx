@@ -29,10 +29,10 @@ export default function AboutPage() {
       description="Learn about BINZEO, the company building a connected ecosystem of technology, digital products, platforms, services, and business ventures."
       plannedFor="Company profile, mission, leadership, operating principles, and corporate information."
       relatedLinks={[
-    { href: "/story", label: "Our Story" },
-    { href: "/brands", label: "Our Brands" },
-    { href: "/ecosystem", label: "Ecosystem" },
-    { href: "/ventures", label: "Business Ventures" },
+    { href: "/about/our-story", label: "Our Story" },
+    { href: "/discover", label: "Discover" },
+    { href: "/projects", label: "Projects" },
+    { href: "/business", label: "Business" },
       ]}
     />
   );

@@ -30,10 +30,11 @@ export default function ServicesPage() {
       plannedFor="Service categories, capabilities, delivery information, support, and service updates."
       relatedLinks={[
     { href: "/products", label: "Products" },
-    { href: "/platforms", label: "Platforms" },
     { href: "/services", label: "Services" },
-    { href: "/technology", label: "Technology" },
-    { href: "/guides", label: "Guides" },
+    { href: "/services/categories", label: "Categories" },
+    { href: "/services/business", label: "Business services" },
+    { href: "/services/enterprise", label: "Enterprise services" },
+    { href: "/services/custom-solutions", label: "Custom solutions" },
       ]}
     />
   );

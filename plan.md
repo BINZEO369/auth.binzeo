@@ -28,3 +28,12 @@
 - `src/app/page.tsx`: Home page composition and hero visual markup.
 - `src/app/globals.css`: reusable liquid-glass surfaces, 3D orb geometry, motion and responsive safeguards.
 - `public/manus-routes.json`: route manifest remains synchronized with the existing route set.
+
+
+## URL structure update
+
+- Keep the existing Next.js App Router pages and reuse `CorporatePlaceholderPage` for missing routes, with a single explicit catalog of approved static paths and slug patterns.
+- Add a whitelist-checked root catch-all for public routes and an account-specific catch-all beneath the existing protected account layout. Unknown paths return the branded not-found response.
+- Add only the requested placeholder page structure; do not add database tables, data writes, or backend behavior. Future records can feed the same route catalog and detail patterns.
+- Preserve old paths through permanent canonical redirects where there is a clear new destination. Align Header/Footer, HTML/XML sitemaps, robots, `public/manus-routes.json`, and the requested manifest/security resources with the canonical tree.
+- Keep the existing visual language and authentication/payment behavior unchanged; use the existing central POST logout endpoint only after an explicit button click.
