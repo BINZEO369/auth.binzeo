@@ -592,7 +592,7 @@ export default function RegisterForm() {
         aria-hidden="true"
         className="fixed inset-0 -z-10 bg-center bg-cover bg-no-repeat"
         style={{
-          backgroundImage: "url('/images/img3.jpg')",
+          backgroundImage: "url('/images/hero-static.jpg')",
           backgroundColor: "#000",
         }}
       />
